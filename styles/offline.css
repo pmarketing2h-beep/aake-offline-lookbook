@@ -1991,6 +1991,10 @@ button {
     width: calc(100% - 44px);
     margin: 22px auto;
   }
+  .more__doc[data-view="lounge"] img {
+    margin-top: 22px;
+    margin-bottom: 22px;
+  }
 }
 
 /* ==========================================================================
