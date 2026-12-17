@@ -1,0 +1,15 @@
+---
+description: Safe motion tuning and feature extension guidelines for the Ring/Grid stage and Thermal Receipt.
+globs: ["config/motion.config.js", "js/**/*.js"]
+---
+
+# Motion & Feature Extension Rules
+
+1. **Tuning Feel**: Before editing `js/ring-engine.js`, check if the request can be solved by adjusting `config/motion.config.js`:
+   - Heavier / smoother spin: increase `inertiaFriction` (up to `0.97`), decrease `dragSensitivity`.
+   - Stop auto-rotation: set `autoRotateSpeed: 0`.
+   - Radial card orientation (like models standing inward): set `counterRotateCards: false`.
+2. **Adding New Features** (e.g., promo codes in receipt, category filters, lookbook fullscreen modal, custom cursor):
+   - Keep all new UI styled in the same White/Monochrome Pixel aesthetic (`--font-pixel`, `--font-mono`, 1px/stepped borders).
+   - Wire any new user-facing toggles into `config/site.config.js` under `features`.
+   - Never break the `Ring ↔ 3×3 Grid` transition or `Shift + E` Live Design Mode.

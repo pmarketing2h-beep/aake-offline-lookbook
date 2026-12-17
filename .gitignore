@@ -1,0 +1,5 @@
+.DS_Store
+.netlify/
+*.zip
+media/aake/model-*.png
+media/aake/products.pdf

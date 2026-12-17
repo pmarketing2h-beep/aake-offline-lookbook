@@ -1,0 +1,19 @@
+---
+description: Rules for managing AAKE transparent cutout models, individual garment shots, and Higgsfield AI MP4 motion clips.
+globs: ["config/looks.data.js", "media/**/*"]
+---
+
+# AAKE & Higgsfield AI Media Rules
+
+## Asset Organization
+- Full-body transparent RGBA model cutouts: `media/aake/web/model-01.png` ~ `model-08.png`
+- Individual white-background garment product shots: `media/aake/web/model-0X-item-Y.jpg`
+- Higgsfield AI 3D motion / runway loop clips: `media/aake/look-0X.mp4` (H.264, muted, 2–5s loop, < 4MB)
+
+## Updating Media or Adding Looks
+1. Each Look in `config/looks.data.js` has:
+   - `modelImageSrc`: transparent cutout PNG path
+   - `videoSrc`: optional Higgsfield MP4 motion clip (auto-plays on hover & inside the thermal receipt)
+   - `accentColor`: hex color pulled from the outfit for dynamic UI highlights
+   - `items[]`: array of 2–3 individual garments (`id`, `name`, `price`, `sizes`, `imageSrc`)
+2. To add a 9th look or replace an outfit, ONLY modify `config/looks.data.js` and add files to `media/aake/web/`. The 3D orbit angle (`360 / looks.length`) automatically recalculates!

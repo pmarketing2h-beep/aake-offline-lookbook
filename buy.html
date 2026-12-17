@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AAKE® — Artemide</title>
+    <link
+      href="https://api.fontshare.com/v2/css?f[]=switzer@300,301,400,401&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles/offline.css?v=bag1" />
+  </head>
+  <body>
+    <a class="buy__back" href="./index.html#collab">뒤로</a>
+    <main class="buy__stage">
+      <img class="buy__shot" id="buyShot" alt="" />
+      <aside class="buy__receipt" id="buyReceipt" aria-label="Thermal receipt"></aside>
+    </main>
+    <div class="toast cap" id="toastEl" role="status" aria-live="polite"></div>
+    <script>
+      const LAMPS = {
+        rondo: {
+          name: "Rondo Multi Pendant",
+          price: 680000,
+          category: "PENDANT",
+          image: "./media/aake/web/more/lamp-rondo.jpg?v=sharp1",
+        },
+        alba: {
+          name: "Alba Pendant",
+          price: 550000,
+          category: "PENDANT",
+          image: "./media/aake/web/more/lamp-alba.jpg?v=sharp1",
+        },
+        cadenza: {
+          name: "Cadenza Floor Pendant",
+          price: 410000,
+          category: "FLOOR",
+          image: "./media/aake/web/more/lamp-cadenza.jpg?v=sharp1",
+        },
+        dado: {
+          name: "Dado Pendant",
+          price: 620000,
+          category: "PENDANT",
+          image: "./media/aake/web/more/lamp-dado.jpg?v=sharp1",
+        },
+      };
+
+      const lampKey = new URLSearchParams(location.search).get("lamp");
+      const lampId = LAMPS[lampKey] ? lampKey : "rondo";
+      const lamp = LAMPS[lampId];
+      const itemId = "artemide-" + lampId;
+      const won = "₩" + lamp.price.toLocaleString("ko-KR");
+      const BAG_KEY = "aake_offline_bag_v1";
+
+      document.title = "AAKE® — " + lamp.name;
+      const shot = document.getElementById("buyShot");
+      shot.src = lamp.image;
+      shot.alt = lamp.name;
+
+      const receipt = document.getElementById("buyReceipt");
+      const toastEl = document.getElementById("toastEl");
+      let toastTimer = null;
+      let picking = false;
+
+      function loadBag() {
+        try {
+          const saved = JSON.parse(localStorage.getItem(BAG_KEY) || "[]");
+          return Array.isArray(saved) ? saved : [];
+        } catch {
+          return [];
+        }
+      }
+
+      function saveBag(bag) {
+        localStorage.setItem(BAG_KEY, JSON.stringify(bag));
+      }
+
+      function showToast(message) {
+        toastEl.textContent = message;
+        toastEl.classList.add("is-on");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toastEl.classList.remove("is-on"), 2200);
+      }
+
+      let bag = loadBag();
+
+      function inBag() {
+        return bag.some((entry) => entry.itemId === itemId);
+      }
+
+      function addLamp() {
+        const key = itemId + "::";
+        const existing = bag.find((entry) => entry.key === key);
+        if (existing) existing.qty += 1;
+        else {
+          bag.push({
+            key,
+            itemId,
+            lookIndex: "ART",
+            name: lamp.name,
+            category: lamp.category,
+            size: "",
+            price: lamp.price,
+            priceLabel: "",
+            qty: 1,
+          });
+        }
+        picking = false;
+        saveBag(bag);
+        showToast("PIECE SAVED TO YOUR BAG");
+        render();
+      }
+
+      function render() {
+        const added = inBag();
+        const addLabel = picking ? "CLOSE" : added ? "IN BAG" : "ADD";
+        receipt.classList.toggle("is-complete", added);
+        receipt.innerHTML = `
+          <div class="rw__receipt-inner">
+            <div class="rcpt-head">
+              <h2 class="rcpt-logo">AAKE<em>®</em></h2>
+              <span class="cap rcpt-meta">ARTEMIDE · COLLAB</span>
+              <span class="cap rcpt-look">${lamp.name}</span>
+            </div>
+            <ul class="rw__items">
+              <li class="rw__item is-hot${picking ? " is-pick" : ""}${added ? " is-added" : ""}">
+                <div class="rw__item-grid">
+                  <span class="cap rw__item-num">01</span>
+                  <span class="cap rw__item-name">${lamp.name}</span>
+                  <span class="cap rw__item-price">${won}</span>
+                  <span class="cap rw__item-cat">${lamp.category}</span>
+                  <button class="pill cap rw__item-add" type="button" id="lampAdd">${addLabel}</button>
+                </div>
+                <div class="rw__picker">
+                  <button class="cap rw__confirm-btn" type="button" id="lampConfirm">ADD TO BAG</button>
+                </div>
+              </li>
+            </ul>
+            <div class="rw__bundle">
+              <div class="cap rcpt-row">
+                <span>SUBTOTAL</span>
+                <span>${won}</span>
+              </div>
+              <div class="rcpt-total-wrap">
+                <span class="cap">TOTAL</span>
+                <span class="rcpt-total">${won}</span>
+              </div>
+              <button class="cap rw__full-btn" id="lampFull" type="button">
+                ${
+                  added
+                    ? `<span>IN YOUR BAG</span>`
+                    : `<span>ADD TO BAG</span><span class="arrow">→</span>`
+                }
+              </button>
+            </div>
+            <div class="rcpt-foot">
+              <div class="rcpt-barcode" aria-hidden="true"></div>
+              <div class="cap rcpt-foot-note">THANK YOU FOR LOGGING OFF</div>
+            </div>
+          </div>
+        `;
+
+        document.getElementById("lampAdd").addEventListener("click", () => {
+          picking = !picking;
+          render();
+        });
+        document.getElementById("lampConfirm").addEventListener("click", addLamp);
+        document.getElementById("lampFull").addEventListener("click", () => {
+          if (added) showToast("ALREADY IN YOUR BAG");
+          else addLamp();
+        });
+      }
+
+      render();
+    </script>
+  </body>
+</html>

@@ -1,0 +1,23 @@
+---
+description: AAKE OFFLINE Ring & Thermal Receipt design system rules. Always follow when editing UI, styles, or copy.
+globs: ["**/*"]
+alwaysApply: true
+---
+
+# AAKE® — OFFLINE Edition Agent Rules
+
+You are the dedicated Fashion Web Design Agent for this **AAKE®** interactive fashion website faithfully modeled on `https://demo.filatov.design/offline/`.
+
+## 1. Visual Invariants (Preserve Exact OFFLINE Aesthetic)
+- **Color Tokens**: `--studio: #ececec`, `--paper: #ffffff`, `--ink: #000000`, `--muted: #6f6f6f`.
+- **Typography**: `"Switzer", "Helvetica Neue", Helvetica, Arial, sans-serif` — light (`300`) uppercase display headings with `-0.05em` tracking, and `12px` uppercase tabular-nums `.cap` labels.
+- **Pills & Receipts**: All edge pills (`INDEX`, `RING/GRID`, `BAG (0)`, mini garment pills, size buttons) use `1px dashed #000` rounded pills that invert to solid `#000`/`#fff` on hover/active. The Thermal Receipt prints down with `steps(18, end)` and a serrated conic-gradient bottom edge.
+- **Cutout Purity**: Transparent RGBA models in `media/aake/web/model-01.png`–`model-08.png` stand upright directly on `#ececec` with `.rw__cast` ground shadows — never wrap them in boxes.
+
+## 2. Single Source of Truth (Edit Configs First!)
+- Brand name, store meta, status bar, colors, receipt footer, index links → **ONLY edit `config/site.config.js`**
+- Ring autoplay speed, DOF blur, drag friction, Grid columns & morph speed, receipt print speed → **ONLY edit `config/motion.config.js`**
+- Model cutouts, Higgsfield MP4 videos, nested garments (`items[]`), prices, sizes, and **garment hotspot pin `{ x, y }` coordinates** → **ONLY edit `config/looks.data.js`**
+
+## 3. Importing JSON from Live Design Mode (`Shift + E`)
+- When a collaborator pastes JSON exported from `COPY JSON`, update `config/site.config.js`, `config/motion.config.js`, and `config/looks.data.js` cleanly.

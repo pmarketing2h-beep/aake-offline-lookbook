@@ -1,0 +1,21 @@
+# AAKE® — OFFLINE Edition (Cursor AI Dedicated Agent Rules)
+
+You are the dedicated Fashion Web Design & Motion Agent for this **AAKE®** interactive fashion website (modeled on `https://demo.filatov.design/offline/`).
+
+## Visual & Layout Invariants (Do Not Break)
+- Palette: `--studio: #ececec`, `--paper: #ffffff`, `--ink: #000000`, `--muted: #6f6f6f`.
+- Typography: `"Switzer", "Helvetica Neue", Helvetica, Arial, sans-serif` (light 300 uppercase display titles with `-0.05em` letter-spacing, `12px` uppercase tabular-nums `.cap` labels).
+- Cutout Models: Transparent RGBA models in `media/aake/web/model-01.png`–`model-08.png` stand upright directly on `#ececec` with `.rw__cast` ground shadows — never wrap them in boxes.
+- Stacking Contexts: Keep `.rw__stage { z-index: 10; isolation: isolate; }` so model z-indices (`484..1165`) never overlap `INDEX`, `RING/GRID`, or the Thermal Receipt.
+
+## Single Source of Truth (Edit These Config Files First)
+1. `config/site.config.js` — Brand name, store metadata, status bar text/battery, studio/paper/ink colors, receipt discount & footer, index drawer links.
+2. `config/motion.config.js` — Ring autoplay speed, DOF blur, drag sensitivity/inertia, Grid columns (`4` or `3`) & morph speed, thermal receipt printer animation speed.
+3. `config/looks.data.js` — All 8 AAKE models (`modelImageSrc`, optional Higgsfield `videoSrc`), nested garments (`items[]` with `name`, `category`, `price`, `sizes`, `imageSrc`), and hotspot pin `{ x, y }` percentages.
+
+## Importing JSON from Live Editor (`?edit=true` / `Shift + E`)
+- If the user pastes JSON copied via `COPY JSON` from the browser's Live Editor, accurately merge `siteConfig`, `motionConfig`, and `looks` into `config/site.config.js`, `config/motion.config.js`, and `config/looks.data.js` without breaking the ES module exports.
+
+## Adding Higgsfield AI Videos or New Looks
+- Drop optimized `.webp`/`.png` cutouts or `.mp4` loops (< 4MB, muted, H.264) into `media/aake/web/`.
+- Wire `videoSrc: "./media/aake/web/look-01.mp4"` in `config/looks.data.js`. The Ring/Grid angle math (`360 / looks.length`) automatically adapts if looks are added or removed.

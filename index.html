@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AAKE® — OFFLINE RING</title>
+
+    <!-- Exact OFFLINE Font: Switzer (300, 300i, 400, 400i) -->
+    <link
+      href="https://api.fontshare.com/v2/css?f[]=switzer@300,301,400,401&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles/offline.css?v=white1" />
+  </head>
+  <body>
+    <section class="rw" id="rwRoot" data-view="ring">
+      <!-- TOP STATUS BAR (Exact OFFLINE header.top) -->
+      <header class="top">
+        <button class="morebtn" id="moreOpenBtn" type="button">AAKE ROOM</button>
+        <a class="logo" id="brandLogo" href="#top" aria-label="AAKE">
+          <img src="./media/aake/web/logo-aake.png" alt="AAKE" />
+        </a>
+
+        <button class="bagbtn" id="bagBtn" type="button">
+          <span>BAG (</span><span class="count" id="bagCount">0</span><span>)</span>
+        </button>
+      </header>
+
+      <!-- RIGHT VERTICAL RING / GRID TOGGLE -->
+      <div class="rw__view" role="group" aria-label="View mode">
+        <button class="cap" id="viewRingBtn" type="button" aria-pressed="true">RING</button>
+        <button class="cap" id="viewGridBtn" type="button" aria-pressed="false">GRID</button>
+      </div>
+
+      <!-- INTERACTIVE RING & MORPHING GRID STAGE -->
+      <div class="rw__stage" id="stage" tabindex="0" aria-label="Interactive Look Ring">
+        <div class="rw__bodies" id="bodiesLayer"></div>
+        <div class="rw__gcaps" id="gridCapsLayer" aria-hidden="true"></div>
+      </div>
+
+      <!-- CUSTOM FLOATING CURSOR (DRAG / VIEW) -->
+      <div class="rw__cursor" id="customCursor" aria-hidden="true">
+        <div class="rw__cursor-in cap" id="customCursorIn">
+          <svg class="rw__cursor-move" viewBox="0 0 32 32" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M11 8.5h11.5" />
+            <path d="M18.2 5.2 22.6 8.5 18.2 11.8" />
+            <path d="M11 8.5v14" />
+            <path d="M7.6 18.4 11 22.6 14.4 18.4" />
+          </svg>
+          <span class="rw__cursor-view">VIEW</span>
+        </div>
+      </div>
+
+      <!-- BOTTOM CONTROLS (Ring View) -->
+      <div class="rw__controls" id="ringControls">
+        <div class="rw__now">
+          <h1 class="rw__now-name" id="nowName">PIXEL ASYMMETRIC</h1>
+        </div>
+
+        <ul class="rw__mini" id="miniPills" aria-label="Pieces in active look"></ul>
+      </div>
+
+      <!-- LOOK LIGHTBOX + HOTSPOT PINS + THERMAL PRINTER RECEIPT -->
+      <div class="rw__lb" id="lightbox" aria-hidden="true">
+        <div class="rw__lb-stage" id="lbStage">
+          <div class="rw__lb-cap" id="lbCap">
+            <span id="lbCapNum" hidden>01.</span> <em id="lbCapName">PIXEL ASYMMETRIC</em>
+          </div>
+
+          <button class="rw__lb-close" id="lbCloseBtn" type="button" aria-label="Close look">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.4">
+              <path d="M6 6l12 12M18 6L6 18" />
+            </svg>
+          </button>
+
+          <div class="rw__lb-model-wrap" id="lbModelWrap">
+            <div class="rw__lb-media" id="lbMediaSlot"></div>
+            <div class="rw__pins" id="lbPins"></div>
+          </div>
+
+          <div class="cap rw__lb-hint">TAP A DOT TO SHOP THE PIECE</div>
+        </div>
+
+        <aside class="rw__receipt" id="receiptAside" aria-label="Thermal receipt">
+          <div class="rw__receipt-inner" id="receiptInner"></div>
+        </aside>
+      </div>
+
+      <!-- LEFT INDEX DRAWER -->
+      <aside class="idx" id="indexDrawer" aria-hidden="true" aria-label="Lookbook Index">
+        <div class="idx__head">
+          <span class="cap" id="idxHeadTitle">INDEX · DROP 01</span>
+          <button class="pill cap idx__close" id="indexCloseBtn" type="button">CLOSE</button>
+        </div>
+        <ul class="idx__list" id="idxList"></ul>
+        <div class="idx__foot" id="idxFoot"></div>
+      </aside>
+
+      <!-- BAG SUMMARY MODAL (Optional click on BAG (N) pill) -->
+      <div class="bag-pop" id="bagPop" aria-hidden="true">
+        <div class="bag-pop__card">
+          <div class="idx__head" style="padding: 16px 20px;">
+            <span class="cap">YOUR BAG</span>
+            <button class="pill cap idx__close" id="bagPopClose" type="button">CLOSE</button>
+          </div>
+          <div class="bag-pop__body" id="bagPopBody"></div>
+        </div>
+      </div>
+
+      <!-- LIVE DESIGN MODE PANEL (Hidden until Shift+E or ?edit=true or Index -> EDIT MODE) -->
+      <aside class="dm-panel" id="designPanel" aria-hidden="true" aria-label="Live Design Mode">
+        <div class="dm-head">
+          <span class="cap">AAKE LIVE EDITOR [SHIFT+E]</span>
+          <button class="pill cap idx__close" id="designCloseBtn" type="button">CLOSE</button>
+        </div>
+        <div class="dm-tabs" id="designTabs">
+          <button class="active cap" data-tab="brand" type="button">BRAND</button>
+          <button class="cap" data-tab="motion" type="button">MOTION</button>
+          <button class="cap" data-tab="looks" type="button">LOOKS</button>
+          <button class="cap" data-tab="pins" type="button">PINS</button>
+        </div>
+        <div class="dm-body" id="designPanelBody"></div>
+        <div class="dm-foot">
+          <button class="pill cap" id="resetConfigBtn" type="button">RESET</button>
+          <button class="dm-primary cap" id="exportConfigBtn" type="button">COPY JSON</button>
+        </div>
+      </aside>
+
+      <!-- BOTTOM-CENTER BLACK PILL TOAST -->
+      <div class="toast cap" id="toastEl" role="status" aria-live="polite"></div>
+    </section>
+
+    <section class="story" aria-label="브랜드 스토리">
+      <div class="story__pixels" aria-hidden="true">
+        <canvas></canvas>
+      </div>
+      <div class="story__lead">
+        <div class="story__copy">
+          <p class="story__name">AAKE</p>
+          <p class="story__kicker">각자의 빛으로 만나<br />하나의 거대한 공명이 되다</p>
+          <p class="story__body">
+            아케는 서로 다른 개인들이 공통의 취향으로 연결되어 거대한 '파장'의 공명과 응원봉의 물결을 만들어내는 K-POP 팬덤 문화에서 출발했습니다. 획일화 대신 다름의 겹침이 만드는 아름다움을 디자인하며, 팬덤 속 연대와 공동체의 가치를 우리의 일상과 패션으로 넓혀갑니다.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <div class="more" id="morePanel" hidden aria-hidden="true">
+      <div class="more__bar">
+        <button class="more__back" id="moreBackBtn" type="button" hidden>뒤로</button>
+        <p class="more__title">AAKE ROOM</p>
+        <button class="more__close" id="moreCloseBtn" type="button" aria-label="닫기">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.4">
+            <path d="M6 6l12 12M18 6L6 18" />
+          </svg>
+        </button>
+      </div>
+      <div class="more__scroll" id="moreScroll">
+        <div class="more__view is-on" data-view="home">
+          <button class="more__item" type="button" data-go="spaces">SPACES</button>
+          <a class="more__item" href="https://ieum-map.vercel.app/home" target="_blank" rel="noopener noreferrer">IEUM MAP</a>
+          <button class="more__item" type="button" data-go="artemide">COLLAB</button>
+          <a class="more__ig" href="https://www.instagram.com/aake.offical/" target="_blank" rel="noopener noreferrer" aria-label="AAKE Instagram">
+            <img src="./media/aake/web/instagram.png" alt="" />
+          </a>
+        </div>
+
+        <div class="more__view" data-view="spaces" hidden>
+          <button class="more__item" type="button" data-go="flagship">Flagship Store</button>
+          <button class="more__item" type="button" data-go="lounge">AAKE SOUND LOUNGE</button>
+        </div>
+
+        <div class="more__view more__doc" data-view="flagship" hidden>
+          <img src="./media/aake/web/more/flagship-01.jpg?v=sharp2" alt="AAKE 플래그십 스토어 위치, 압구정로데오, 언주로 164길 21-3" />
+          <img src="./media/aake/web/more/flagship-02.jpg?v=sharp1" alt="플래그십 스토어 내부" />
+          <img src="./media/aake/web/more/flagship-03.jpg?v=sharp1" alt="플래그십 스토어 공간" />
+          <img src="./media/aake/web/more/flagship-04.jpg?v=sharp1" alt="플래그십 스토어 디테일" />
+        </div>
+
+        <div class="more__view more__doc" data-view="lounge" hidden>
+          <img src="./media/aake/web/more/lounge-01.jpg" alt="AAKE SOUND LOUNGE 위치, 언주로 164길 21-3 B1F" />
+          <img src="./media/aake/web/more/lounge-02.jpg" alt="AAKE SOUND LOUNGE 안내" />
+          <img src="./media/aake/web/more/lounge-03.jpg?v=sharp1" alt="사운드 라운지 공간" />
+          <img src="./media/aake/web/more/lounge-04.jpg?v=sharp1" alt="사운드 라운지 공간" />
+          <img src="./media/aake/web/more/lounge-05.jpg?v=sharp1" alt="사운드 라운지 공간" />
+        </div>
+
+        <div class="more__view more__doc" data-view="artemide" hidden>
+          <img src="./media/aake/web/more/artemide-01.jpg" alt="Artemide와 AAKE 콜라보" />
+          <div class="more__sheet">
+            <img src="./media/aake/web/more/artemide-02.jpg?v=sharp1" alt="Rondo Multi Pendant, Alba Pendant" />
+            <a class="more__hot" href="./buy.html?lamp=rondo" style="left:10.4%;top:0;width:29.2%;height:77%" aria-label="Rondo Multi Pendant 구매"></a>
+            <a class="more__hot" href="./buy.html?lamp=alba" style="left:66.6%;top:22%;width:33.4%;height:72%" aria-label="Alba Pendant 구매"></a>
+          </div>
+          <div class="more__sheet">
+            <img src="./media/aake/web/more/artemide-03.jpg?v=sharp1" alt="Cadenza Floor Pendant, Dado Pendant" />
+            <a class="more__hot" href="./buy.html?lamp=cadenza" style="left:0;top:0;width:28.6%;height:86%" aria-label="Cadenza Floor Pendant 구매"></a>
+            <a class="more__hot" href="./buy.html?lamp=dado" style="left:58.7%;top:19.8%;width:36.1%;height:80.2%" aria-label="Dado Pendant 구매"></a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script type="module" src="./js/app.js?v=bag3"></script>
+    <script src="./js/story-pixels.js?v=flow4"></script>
+  </body>
+</html>
