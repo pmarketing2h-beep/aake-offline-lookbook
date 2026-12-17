@@ -1986,6 +1986,12 @@ button {
   .more__item {
     font-size: 20px;
   }
+  .more__doc img.is-pair,
+  .more__doc .more__sheet.is-pair {
+    width: calc(100% - 44px);
+    margin-left: auto;
+    margin-right: auto;
+  }
 }
 
 /* ==========================================================================
