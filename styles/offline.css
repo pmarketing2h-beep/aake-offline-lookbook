@@ -1970,12 +1970,17 @@ button {
   max-width: none;
 }
 
-.more__doc img {
+.more__doc img,
+.more__doc video {
   display: block;
   width: 100%;
   height: auto;
   margin: 0;
   background: var(--paper);
+}
+
+.more__doc video {
+  background: #000;
 }
 
 .more__sheet {

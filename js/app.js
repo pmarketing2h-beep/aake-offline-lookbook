@@ -354,7 +354,27 @@ const moreScroll = document.getElementById("moreScroll");
 const moreOpenBtn = document.getElementById("moreOpenBtn");
 const moreCloseBtn = document.getElementById("moreCloseBtn");
 const moreBackBtn = document.getElementById("moreBackBtn");
-const moreParent = { spaces: "home", flagship: "spaces", lounge: "spaces", artemide: "home" };
+const moreParent = { spaces: "home", flagship: "spaces", lounge: "spaces", artemide: "home", film: "home" };
+const roomFilm = document.getElementById("roomFilm");
+
+function playRoomFilm() {
+  if (!roomFilm) return;
+  const pageFilm = document.getElementById("filmVideo");
+  if (pageFilm && !pageFilm.paused) pageFilm.pause();
+  roomFilm.muted = false;
+  try { roomFilm.currentTime = 0; } catch (e) {}
+  const pending = roomFilm.play();
+  if (pending && pending.catch) {
+    pending.catch(() => {
+      roomFilm.muted = true;
+      roomFilm.play();
+    });
+  }
+}
+
+function pauseRoomFilm() {
+  if (roomFilm && !roomFilm.paused) roomFilm.pause();
+}
 
 function showMoreView(name) {
   moreScroll.querySelectorAll(".more__view").forEach((view) => {
@@ -364,6 +384,8 @@ function showMoreView(name) {
   });
   moreBackBtn.hidden = name === "home";
   moreScroll.scrollTop = 0;
+  if (name === "film") playRoomFilm();
+  else pauseRoomFilm();
 }
 
 function openMore(view) {
@@ -374,9 +396,11 @@ function openMore(view) {
 }
 
 function closeMore() {
+  pauseRoomFilm();
   morePanel.hidden = true;
   morePanel.setAttribute("aria-hidden", "true");
   document.body.style.overflow = "";
+  window.dispatchEvent(new Event("scroll"));
 }
 
 moreOpenBtn.addEventListener("click", () => openMore("home"));
