@@ -10,7 +10,7 @@
       href="https://api.fontshare.com/v2/css?f[]=switzer@300,301,400,401&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="./styles/offline.css?v=pair5" />
+    <link rel="stylesheet" href="./styles/offline.css?v=film1" />
     <style>
       @media (max-width: 1100px) {
         .more__doc img.is-zone {
@@ -153,6 +153,20 @@
       </div>
     </section>
 
+    <section class="film" id="film" aria-label="필름">
+      <video
+        id="filmVideo"
+        class="film__video"
+        src="./media/aake/web/film.mp4"
+        poster="./media/aake/web/film-poster.jpg"
+        playsinline
+        preload="auto"
+      ></video>
+      <button class="film__play" id="filmPlay" type="button" aria-label="재생">
+        <span class="film__mark" aria-hidden="true"></span>
+      </button>
+    </section>
+
     <section class="lookbook" aria-label="화보">
       <img src="./media/aake/web/lookbook/page-01.jpg" alt="AAKE 화보 1" />
       <img src="./media/aake/web/lookbook/page-02.jpg" alt="AAKE 화보 2" />
@@ -224,6 +238,30 @@
       </div>
     </div>
 
+    <script>
+      (function () {
+        var root = document.getElementById("film");
+        var video = document.getElementById("filmVideo");
+        var btn = document.getElementById("filmPlay");
+        if (!root || !video || !btn) return;
+        function sync() {
+          var playing = !video.paused && !video.ended;
+          root.classList.toggle("is-playing", playing);
+          btn.setAttribute("aria-label", playing ? "일시정지" : "재생");
+        }
+        btn.addEventListener("click", function () {
+          if (video.paused || video.ended) {
+            var pending = video.play();
+            if (pending && pending.catch) pending.catch(function () {});
+          } else {
+            video.pause();
+          }
+        });
+        video.addEventListener("play", sync);
+        video.addEventListener("pause", sync);
+        video.addEventListener("ended", sync);
+      })();
+    </script>
     <script type="module" src="./js/app.js?v=bag3"></script>
     <script src="./js/story-pixels.js?v=flow4"></script>
   </body>
